@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simp-voxel-core"
+version = "0.1.1"
+description = "Verifiable 3D SIMP voxel topology optimization core with exact adjoint filtering, SI post-processing, watertight mesh export, and SHA-256 audit proofs."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "DaShawn McLaughlin / Guinea Pig Trench LLC" }]
+requires-python = ">=3.9"
+keywords = ["topology-optimization", "simp", "fea", "hex8", "voxel", "stl", "vti", "verification"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+amg = ["pyamg>=5.0"]
+mesh = ["scikit-image>=0.21"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+simp-voxel-core = "simp_voxel_core.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/GUINEA-PIG-TRENCH/simp-voxel-core"
+Repository = "https://github.com/GUINEA-PIG-TRENCH/simp-voxel-core"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
